@@ -1,0 +1,129 @@
+add_car:
+  - method: POST
+    url: "/car"
+    data:
+      carCode: "自动化测试001"
+      assetCode: "自动化测试001"
+      accUnitId: "1823250341216616450"
+      accUnitName: "科技公司"
+      manageUnitId: "1823250675863355393"
+      manageUnitName: "研发中心"
+      businessLineOneOld: 1
+      businessLineTwoOld: 30
+      businessLineOld: 31
+      businessLineOne: "人工扫保"
+      businessLineTwo: "路街人工保洁"
+      businessLine: "路街人工保洁"
+      carGradeNameOneId: 1
+      carGradeNameTwoId: 372
+      carGradeNameId: 49
+      carGradeNameOne: "护栏清洗车"
+      carGradeNameTwo: "清洗类"
+      carGradeName: "6吨护栏清洗车"
+      registerDate: "2025-04-01"
+      memo: "1"
+      photoIds: ""
+      attrList:
+        - ledgerCategory: "car"
+          attrId: 1
+          attrCode: "regulationWeight"
+          value: "1"
+        - ledgerCategory: "car"
+          attrId: 26
+          attrCode: "cabinetVolume"
+          value: "1"
+    expected_status_code: 200
+    expected_json:
+      code: 200
+      msg: "保存成功"
+query_car:
+  - method: POST
+    url: "/car/list"
+    data:
+      pageSize: 10
+      pageNum: 1
+      carCode: "自动化测试001"
+      assetCode: ""
+      company:
+        deptId: "1823250341216616450"
+        parentId: 100
+        parentName: ""
+        ancestors: "0,100"
+        deptName: "科技公司"
+        deptCode: "01015"
+        deptCategory: ""
+        orderNum: 0
+        leader: ""
+        leaderName: ""
+        phone: ""
+        email: ""
+        status: "0"
+        createTime: "2024-08-13 14:48:50"
+        ehrCreateTime: "2022-12-02 11:17:56"
+        ehrUpdateTime: ""
+        dataSource: "1"
+        regionId: ""
+        region: ""
+      department: [ ]
+      businessLine: [ ]
+      carName: [ ]
+      datasource: [ ]
+      updateUser: ""
+      updateTime: ""
+      businessLineOneOlds: [ ]
+      businessLineTwoOlds: [ ]
+      businessLineOlds: [ ]
+      carGradeNameOneIds: [ ]
+      carGradeNameTwoIds: [ ]
+      carGradeNameIds: [ ]
+      accUnitIds:
+        - "1823250341216616450"
+    expected_status_code: 200
+    expected_json:
+      code: 200
+edit_car:
+  - method: PUT
+    url: "/car"
+    data:
+      carId: carid  # 这里需要根据实际情况修改
+      carCode: "自动化测试001"
+      assetCode: "自动化测试001"
+      accUnitId: "1823250341216616450"
+      accUnitName: "科技公司"
+      manageUnitId: "1823250675863355393"
+      manageUnitName: "研发中心"
+      businessLineOneOld: 1
+      businessLineTwoOld: 30
+      businessLineOld: 31
+      businessLineOne: "人工扫保"
+      businessLineTwo: "路街人工保洁"
+      businessLine: "路街人工保洁"
+      carGradeNameOneId: 1
+      carGradeNameTwoId: 372
+      carGradeNameId: 49
+      carGradeNameOne: "护栏清洗车"
+      carGradeNameTwo: "清洗类"
+      carGradeName: "6吨护栏清洗车"
+      registerDate: "2025-04-01"
+      memo: "修改备注"
+      photoIds: ""
+      attrList:
+        - ledgerCategory: "car"
+          attrId: 1
+          attrCode: "regulationWeight"
+          value: "1"
+        - ledgerCategory: "car"
+          attrId: 26
+          attrCode: "cabinetVolume"
+          value: "1"
+    expected_status_code: 200
+    expected_json:
+      code: 200
+      msg: "编辑成功"
+delete_car:
+  - method: DELETE
+    url: "/car/{carId}"  # 这里需要根据实际情况修改
+    expected_status_code: 200
+    expected_json:
+      code: 200
+      msg: "删除成功"
